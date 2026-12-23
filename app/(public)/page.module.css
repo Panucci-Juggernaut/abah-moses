@@ -1,0 +1,161 @@
+@reference "../globals.css";
+
+/* Page layout only; UI comes from shadcn components in components/ui. */
+
+.page {
+  @apply mx-auto max-w-6xl px-6;
+}
+
+.section {
+  @apply scroll-mt-24 pt-24;
+}
+
+.muted {
+  @apply text-muted-foreground;
+}
+
+.heading {
+  @apply mb-10;
+}
+
+.eyebrow {
+  @apply text-sm font-semibold uppercase tracking-widest text-primary;
+}
+
+.headingTitle {
+  @apply mt-2 text-3xl font-bold tracking-tight md:text-4xl;
+}
+
+.hoverCard {
+  @apply transition hover:ring-primary;
+}
+
+/* Hero */
+
+.hero {
+  @apply py-24 md:py-32;
+}
+
+.badge {
+  @apply mb-6 h-7 px-3 text-sm text-muted-foreground;
+}
+
+.badgeDot {
+  @apply size-2 rounded-full bg-primary;
+}
+
+.heroTitle {
+  @apply max-w-3xl text-5xl font-bold tracking-tight md:text-7xl;
+}
+
+.highlight {
+  @apply text-primary;
+}
+
+.heroIntro {
+  @apply mt-6 max-w-xl text-lg text-muted-foreground;
+}
+
+.heroActions {
+  @apply mt-10 flex flex-wrap items-center gap-4;
+}
+
+/* Stats */
+
+.stats {
+  @apply grid gap-0 py-0 sm:grid-cols-3;
+}
+
+.stat {
+  @apply p-8;
+}
+
+.statValue {
+  @apply text-4xl font-bold text-primary;
+}
+
+.statLabel {
+  @apply mt-2 text-sm text-muted-foreground;
+}
+
+/* Services */
+
+.services {
+  @apply grid gap-6 md:grid-cols-3;
+}
+
+.serviceIcon {
+  @apply mb-4 inline-flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground;
+}
+
+.serviceIcon svg {
+  @apply size-6;
+}
+
+.serviceTitle {
+  @apply text-xl font-semibold;
+}
+
+/* Projects */
+
+.projects {
+  @apply grid gap-6 sm:grid-cols-2;
+}
+
+.projectLink {
+  @apply rounded-xl focus-visible:outline-2 focus-visible:outline-ring;
+}
+
+.projectLink [data-slot="card"] {
+  @apply relative pt-0;
+}
+
+.projectImage {
+  @apply aspect-video bg-muted;
+}
+
+.projectArrow {
+  @apply absolute right-4 bottom-6 size-5 text-muted-foreground transition;
+}
+
+.projectLink:hover .projectArrow {
+  @apply text-primary;
+}
+
+/* Skills */
+
+.skills {
+  @apply flex flex-wrap gap-3;
+}
+
+.skill {
+  @apply h-8 px-4 text-sm;
+}
+
+/* Contact */
+
+.contact {
+  @apply my-24 py-8 md:py-12;
+}
+
+.contactGrid {
+  @apply grid gap-10 px-8 md:grid-cols-2 md:px-12;
+}
+
+.contactDetails {
+  @apply mt-8 space-y-3 text-sm;
+}
+
+.contactDetails p {
+  @apply flex items-center gap-3;
+}
+
+.contactDetails svg {
+  @apply size-4 text-primary;
+}
+
+/* Footer */
+
+.footer {
+  @apply py-8 text-sm text-muted-foreground;
+}
