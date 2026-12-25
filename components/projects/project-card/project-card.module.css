@@ -1,0 +1,33 @@
+@reference "../../../app/globals.css";
+
+.link {
+  @apply rounded-xl focus-visible:outline-2 focus-visible:outline-ring;
+}
+
+.card {
+  @apply relative h-full transition;
+}
+
+.link:hover .card {
+  @apply ring-primary;
+}
+
+.year {
+  @apply text-xs font-semibold uppercase tracking-widest text-muted-foreground;
+}
+
+.title {
+  @apply pr-8 text-lg font-semibold;
+}
+
+.footer {
+  @apply mt-auto flex-wrap gap-2;
+}
+
+.arrow {
+  @apply absolute top-6 right-4 size-5 text-muted-foreground transition;
+}
+
+.link:hover .arrow {
+  @apply text-primary;
+}

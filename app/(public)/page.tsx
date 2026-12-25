@@ -1,204 +1,153 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  CircleCheck,
-  Code,
-  Download,
-  Layers,
-  Mail,
-  MapPin,
-  Palette,
-} from "lucide-react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
+import Footer from "@/components/layout/footer";
+import ProfilePhoto from "@/components/layout/profile-photo";
+import ProjectExplorer from "@/components/projects/project-explorer";
+import { GITHUB_URL, LINKEDIN_URL, PROFILE_PHOTO } from "@/lib/constants";
+import { projects } from "@/lib/constants/projects";
 import styles from "./page.module.css";
 
-// Placeholder content to preview the theme. Replace with real copy.
-
-const stats = [
-  { value: "5+", label: "Years of experience" },
-  { value: "40+", label: "Projects delivered" },
-  { value: "20+", label: "Happy clients" },
-];
+// Content sourced from https://github.com/Argent14 (profile README and repositories).
 
 const services = [
   {
-    icon: Palette,
-    title: "Design",
-    body: "Interfaces and brand identities that are clear, bold and memorable.",
+    title: "Dashboards and reporting",
+    body: "Executive-level Power BI dashboards with clear KPIs, drill-downs and bookmark navigation.",
+    skills: ["Power BI", "DAX", "Dashboard Design", "Data Visualization", "Excel"],
   },
   {
-    icon: Code,
-    title: "Development",
-    body: "Fast, accessible websites and apps built with modern tools.",
+    title: "Data modeling and SQL",
+    body: "Clean star-schema models, Power Query transformations, DAX measures and SQL analysis with CTEs and window functions.",
+    skills: ["SQL", "Power Query", "Data Modeling", "ETL", "GitHub"],
   },
   {
-    icon: Layers,
-    title: "Strategy",
-    body: "Turning goals into a plan, from first sketch to launch.",
+    title: "Business insights",
+    body: "Financial, customer and risk analytics that turn raw data into recommendations teams can act on.",
+    skills: ["Business Intelligence", "Data Storytelling"],
+  },
+  {
+    title: "What I'm learning next",
+    body: "I'm expanding from reporting into the engineering and product work behind it.",
+    skills: [
+      "Microsoft Fabric",
+      "Data Engineering",
+      "Analytics Engineering",
+      "Enterprise BI Solutions",
+      "Product Management",
+    ],
   },
 ];
-
-const projects = [
-  { title: "Project One", tag: "Web App", year: "2026" },
-  { title: "Project Two", tag: "Branding", year: "2025" },
-  { title: "Project Three", tag: "E-commerce", year: "2025" },
-  { title: "Project Four", tag: "Mobile", year: "2024" },
-];
-
-const skills = ["TypeScript", "React", "Next.js", "Tailwind CSS", "Figma", "Node.js"];
 
 export default function Home() {
   return (
     <div className={styles.page}>
       <section className={styles.hero}>
-        <Badge variant="outline" className={styles.badge}>
-          <span className={styles.badgeDot} />
-          Available for new projects
-        </Badge>
-        <h1 className={styles.heroTitle}>
-          Hi, I&apos;m Abah Moses. I build <span className={styles.highlight}>bold</span> digital
-          experiences.
-        </h1>
-        <p className={styles.heroIntro}>
-          A short introduction goes here: what you do, who you do it for, and what makes your work
-          different.
-        </p>
-        <div className={styles.heroActions}>
-          <Button size="lg" nativeButton={false} render={<a href="#work" />}>
-            View my work <ArrowRight data-icon="inline-end" />
-          </Button>
-          <Button size="lg" variant="outline" nativeButton={false} render={<a href="#" />}>
-            <Download data-icon="inline-start" /> Download CV
-          </Button>
+        <div>
+          <h1 className={styles.heroTitle}>
+            I&apos;m Moses Abah. I find where businesses lose money.
+          </h1>
+          <p className={styles.heroIntro}>
+            Bad credit, churned customers, discounts, late deliveries. I&apos;m a Microsoft
+            Certified Power BI Data Analyst (PL-300) who traces losses like these with dashboards,
+            data models and SQL.
+          </p>
+          <div className={styles.heroActions}>
+            <Button className={styles.action} nativeButton={false} render={<a href="#contact" />}>
+              Get in touch
+            </Button>
+            <Button
+              variant="outline"
+              className={styles.action}
+              nativeButton={false}
+              render={<a href={GITHUB_URL} target="_blank" rel="noreferrer" />}
+            >
+              GitHub profile
+            </Button>
+          </div>
         </div>
-      </section>
-
-      <Card className={styles.stats}>
-        {stats.map((s) => (
-          <CardContent key={s.label} className={styles.stat}>
-            <p className={styles.statValue}>{s.value}</p>
-            <p className={styles.statLabel}>{s.label}</p>
-          </CardContent>
-        ))}
-      </Card>
-
-      <section className={styles.section}>
-        <SectionHeading eyebrow="What I do" title="Services" />
-        <div className={styles.services}>
-          {services.map(({ icon: Icon, title, body }) => (
-            <Card key={title} className={styles.hoverCard}>
-              <CardHeader>
-                <span className={styles.serviceIcon}>
-                  <Icon />
-                </span>
-                <CardTitle className={styles.serviceTitle}>{title}</CardTitle>
-                <CardDescription>{body}</CardDescription>
-              </CardHeader>
-            </Card>
-          ))}
-        </div>
+        <ProfilePhoto src={PROFILE_PHOTO} name="Moses Abah" />
       </section>
 
       <section id="work" className={styles.section}>
-        <SectionHeading eyebrow="Selected work" title="Projects" />
-        <div className={styles.projects}>
-          {projects.map((p) => (
-            <a key={p.title} href="#" className={styles.projectLink}>
-              <Card className={styles.hoverCard}>
-                <div className={styles.projectImage} />
-                <CardHeader>
-                  <CardTitle>{p.title}</CardTitle>
-                  <CardDescription>
-                    {p.tag} · {p.year}
-                  </CardDescription>
-                </CardHeader>
-                <ArrowUpRight className={styles.projectArrow} />
-              </Card>
-            </a>
-          ))}
-        </div>
+        <h2 className={styles.sectionTitle}>Case studies</h2>
+        <ProjectExplorer projects={projects} />
+        <Button
+          variant="outline"
+          className={styles.projectsLink}
+          nativeButton={false}
+          render={<Link href="/projects" />}
+        >
+          Open the projects page
+        </Button>
       </section>
 
       <section className={styles.section}>
-        <SectionHeading eyebrow="Toolbox" title="Skills" />
-        <div className={styles.skills}>
-          {skills.map((s) => (
-            <Badge key={s} variant="secondary" className={styles.skill}>
-              {s}
-            </Badge>
-          ))}
-        </div>
-      </section>
-
-      <Card className={styles.contact}>
-        <CardContent className={styles.contactGrid}>
-          <div>
-            <SectionHeading eyebrow="Get in touch" title="Let's work together" />
-            <p className={styles.muted}>
-              Have a project in mind? Send a message and I&apos;ll get back to you.
-            </p>
-            <div className={styles.contactDetails}>
-              <p>
-                <Mail /> hello@example.com
-              </p>
-              <p>
-                <MapPin /> Your City, Country
-              </p>
+        <h2 className={styles.sectionTitle}>What I can do for you</h2>
+        {services.map((s) => (
+          <div key={s.title} className={styles.service}>
+            <h3 className={styles.serviceTitle}>{s.title}</h3>
+            <div>
+              <p className={styles.serviceBody}>{s.body}</p>
+              <p className={styles.serviceSkills}>{s.skills.join(", ")}</p>
             </div>
           </div>
+        ))}
+      </section>
 
-          <form>
-            <FieldGroup>
-              <Field>
-                <FieldLabel htmlFor="name">Name</FieldLabel>
-                <Input id="name" placeholder="Jane Doe" />
-              </Field>
-              <Field data-invalid>
-                <FieldLabel htmlFor="email">Email</FieldLabel>
-                <Input id="email" type="email" placeholder="jane@example.com" aria-invalid />
-                <FieldError>Example error: please enter a valid email.</FieldError>
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="message">Message</FieldLabel>
-                <Textarea id="message" rows={4} placeholder="Tell me about your project..." />
-              </Field>
-              <Button size="lg" type="button">
-                Send message
-              </Button>
-              <Alert>
-                <CircleCheck />
-                <AlertTitle>Example success</AlertTitle>
-                <AlertDescription>Your message was sent.</AlertDescription>
-              </Alert>
-            </FieldGroup>
-          </form>
-        </CardContent>
-      </Card>
+      <section id="contact" className={styles.contact}>
+        <div>
+          <h2 className={styles.contactTitle}>Tell me what your data should be answering</h2>
+          <p className={styles.contactIntro}>
+            I&apos;m open to remote and freelance analytics projects, and happy to hear from
+            recruiters, hiring managers and fellow data enthusiasts.
+          </p>
+          <div className={styles.actions}>
+            <Button
+              variant="outline"
+              nativeButton={false}
+              render={<a href={LINKEDIN_URL} target="_blank" rel="noreferrer" />}
+            >
+              LinkedIn
+            </Button>
+            <Button
+              variant="outline"
+              nativeButton={false}
+              render={<a href={GITHUB_URL} target="_blank" rel="noreferrer" />}
+            >
+              GitHub
+            </Button>
+          </div>
+        </div>
 
-      <Separator />
-      <footer className={styles.footer}>© 2026 Abah Moses. All rights reserved.</footer>
-    </div>
-  );
-}
+        <form>
+          <FieldGroup>
+            <Field>
+              <FieldLabel htmlFor="name">Name</FieldLabel>
+              <Input id="name" autoComplete="name" />
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="email">Email</FieldLabel>
+              <Input id="email" type="email" autoComplete="email" />
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="message">Message</FieldLabel>
+              <Textarea
+                id="message"
+                rows={4}
+                placeholder="What data do you have, and what do you need to know?"
+              />
+            </Field>
+            <Button className={styles.action} type="button">
+              Send message
+            </Button>
+          </FieldGroup>
+        </form>
+      </section>
 
-function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
-  return (
-    <div className={styles.heading}>
-      <p className={styles.eyebrow}>{eyebrow}</p>
-      <h2 className={styles.headingTitle}>{title}</h2>
+      <Footer />
     </div>
   );
 }

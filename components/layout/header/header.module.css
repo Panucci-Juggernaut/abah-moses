@@ -4,10 +4,15 @@
   @apply sticky top-0 z-10 border-b border-border bg-background/80 backdrop-blur;
 }
 
+/* Phones: brand and theme toggle, then links on a second row. Wider: a single row. */
 .inner {
-  @apply mx-auto flex h-16 max-w-6xl items-center justify-between px-6;
+  @apply mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 px-6 sm:h-16 sm:flex-nowrap;
 }
 
 .brand {
-  @apply font-bold capitalize tracking-tight;
+  @apply mr-auto flex h-14 items-center font-bold capitalize tracking-tight;
+}
+
+.links {
+  @apply order-last w-full sm:order-none sm:w-auto;
 }

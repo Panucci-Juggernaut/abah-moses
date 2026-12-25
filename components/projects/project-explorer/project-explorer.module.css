@@ -1,0 +1,90 @@
+@reference "../../../app/globals.css";
+
+.explorer {
+  @apply grid gap-10 lg:grid-cols-[22rem_1fr] lg:gap-16;
+}
+
+/* Chart */
+
+.chart {
+  @apply self-start lg:sticky lg:top-24;
+}
+
+.chartTitle {
+  @apply mb-3 font-semibold;
+}
+
+.bars {
+  @apply flex w-full flex-col items-stretch gap-1;
+}
+
+.bar {
+  @apply -mx-3 grid h-auto grid-cols-[1fr_auto] gap-x-4 gap-y-2 rounded-md px-3 py-2 text-left;
+}
+
+.barLabel {
+  @apply justify-self-start;
+}
+
+.barValue {
+  @apply tabular-nums text-muted-foreground;
+}
+
+/* Faint bar = all projects using the tool; solid bar = those matching the selection. */
+.track {
+  @apply relative col-span-2 h-3 w-full;
+}
+
+.track::before,
+.track::after {
+  @apply absolute inset-0 origin-left bg-primary;
+  content: "";
+}
+
+.track::before {
+  @apply opacity-25;
+  transform: scaleX(var(--total));
+}
+
+.track::after {
+  @apply motion-safe:transition-transform motion-safe:duration-300;
+  transform: scaleX(var(--highlighted));
+}
+
+.status {
+  @apply mt-4 min-h-10 text-sm text-muted-foreground;
+}
+
+/* Projects */
+
+.item {
+  @apply border-t motion-safe:transition-opacity motion-safe:duration-300;
+}
+
+.item:last-child {
+  @apply border-b;
+}
+
+.item[data-dimmed="true"]:not(:hover, :focus-within) {
+  @apply opacity-35;
+}
+
+.link {
+  @apply block py-6 outline-none focus-visible:ring-3 focus-visible:ring-ring;
+}
+
+.title {
+  @apply text-xl font-semibold tracking-tight md:text-2xl;
+}
+
+.link:hover .title {
+  @apply underline decoration-primary decoration-2 underline-offset-4;
+}
+
+.body {
+  @apply mt-2 max-w-prose text-muted-foreground;
+}
+
+.tools {
+  @apply mt-3 text-sm;
+}

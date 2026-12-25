@@ -7,155 +7,71 @@
 }
 
 .section {
-  @apply scroll-mt-24 pt-24;
+  @apply scroll-mt-16 pt-20 md:pt-28;
 }
 
-.muted {
-  @apply text-muted-foreground;
-}
-
-.heading {
-  @apply mb-10;
-}
-
-.eyebrow {
-  @apply text-sm font-semibold uppercase tracking-widest text-primary;
-}
-
-.headingTitle {
-  @apply mt-2 text-3xl font-bold tracking-tight md:text-4xl;
-}
-
-.hoverCard {
-  @apply transition hover:ring-primary;
+.sectionTitle {
+  @apply mb-10 text-3xl font-bold tracking-tight md:text-4xl;
 }
 
 /* Hero */
 
 .hero {
-  @apply py-24 md:py-32;
-}
-
-.badge {
-  @apply mb-6 h-7 px-3 text-sm text-muted-foreground;
-}
-
-.badgeDot {
-  @apply size-2 rounded-full bg-primary;
+  @apply flex flex-col gap-10 pt-16 md:pt-24 lg:flex-row lg:items-center lg:justify-between lg:gap-16;
 }
 
 .heroTitle {
-  @apply max-w-3xl text-5xl font-bold tracking-tight md:text-7xl;
-}
-
-.highlight {
-  @apply text-primary;
+  @apply max-w-3xl text-4xl leading-[1.05] font-extrabold tracking-tighter text-balance sm:text-6xl;
 }
 
 .heroIntro {
-  @apply mt-6 max-w-xl text-lg text-muted-foreground;
+  @apply mt-8 max-w-xl text-lg text-pretty text-muted-foreground;
 }
 
 .heroActions {
-  @apply mt-10 flex flex-wrap items-center gap-4;
+  @apply mt-8 flex flex-wrap items-center gap-3;
 }
 
-/* Stats */
-
-.stats {
-  @apply grid gap-0 py-0 sm:grid-cols-3;
+.actions {
+  @apply flex flex-wrap items-center gap-3;
 }
 
-.stat {
-  @apply p-8;
+.action {
+  @apply h-11 px-5 text-base;
 }
 
-.statValue {
-  @apply text-4xl font-bold text-primary;
-}
-
-.statLabel {
-  @apply mt-2 text-sm text-muted-foreground;
+.projectsLink {
+  @apply mt-8 lg:ml-[26rem];
 }
 
 /* Services */
 
-.services {
-  @apply grid gap-6 md:grid-cols-3;
-}
-
-.serviceIcon {
-  @apply mb-4 inline-flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground;
-}
-
-.serviceIcon svg {
-  @apply size-6;
+.service {
+  @apply grid gap-x-16 gap-y-3 border-t py-8 md:grid-cols-[22rem_1fr];
 }
 
 .serviceTitle {
-  @apply text-xl font-semibold;
+  @apply text-xl font-semibold tracking-tight;
 }
 
-/* Projects */
-
-.projects {
-  @apply grid gap-6 sm:grid-cols-2;
+.serviceBody {
+  @apply max-w-prose text-lg text-pretty;
 }
 
-.projectLink {
-  @apply rounded-xl focus-visible:outline-2 focus-visible:outline-ring;
-}
-
-.projectLink [data-slot="card"] {
-  @apply relative pt-0;
-}
-
-.projectImage {
-  @apply aspect-video bg-muted;
-}
-
-.projectArrow {
-  @apply absolute right-4 bottom-6 size-5 text-muted-foreground transition;
-}
-
-.projectLink:hover .projectArrow {
-  @apply text-primary;
-}
-
-/* Skills */
-
-.skills {
-  @apply flex flex-wrap gap-3;
-}
-
-.skill {
-  @apply h-8 px-4 text-sm;
+.serviceSkills {
+  @apply mt-3 max-w-prose text-muted-foreground;
 }
 
 /* Contact */
 
 .contact {
-  @apply my-24 py-8 md:py-12;
+  @apply my-20 scroll-mt-28 grid gap-12 rounded-xl bg-card px-6 py-10 ring-1 ring-foreground/10 md:my-28 md:grid-cols-2 md:px-12 md:py-14;
 }
 
-.contactGrid {
-  @apply grid gap-10 px-8 md:grid-cols-2 md:px-12;
+.contactTitle {
+  @apply text-3xl font-bold tracking-tight text-balance md:text-4xl;
 }
 
-.contactDetails {
-  @apply mt-8 space-y-3 text-sm;
-}
-
-.contactDetails p {
-  @apply flex items-center gap-3;
-}
-
-.contactDetails svg {
-  @apply size-4 text-primary;
-}
-
-/* Footer */
-
-.footer {
-  @apply py-8 text-sm text-muted-foreground;
+.contactIntro {
+  @apply mt-4 mb-8 max-w-md text-muted-foreground;
 }

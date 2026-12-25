@@ -1,0 +1,27 @@
+@reference "../../../app/globals.css";
+
+.nav {
+  @apply flex gap-6 sm:gap-8;
+}
+
+.link {
+  @apply relative flex h-11 items-center rounded-sm text-sm font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 sm:h-16;
+}
+
+.link[aria-current="page"] {
+  @apply text-foreground;
+}
+
+/* Bar on the header's bottom line, echoing the project chart: faint on hover, solid when current. */
+.link::after {
+  @apply absolute inset-x-0 -bottom-px h-1 origin-left scale-x-0 bg-primary opacity-40 motion-safe:transition-transform motion-safe:duration-200;
+  content: "";
+}
+
+.link:hover::after {
+  @apply scale-x-100;
+}
+
+.link[aria-current="page"]::after {
+  @apply scale-x-100 opacity-100;
+}
