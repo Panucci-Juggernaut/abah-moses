@@ -1,11 +1,11 @@
 @reference "../../../app/globals.css";
 
 .nav {
-  @apply flex gap-6 sm:gap-8;
+  @apply flex gap-4 sm:gap-8;
 }
 
 .link {
-  @apply relative flex h-11 items-center rounded-sm text-sm font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 sm:h-16;
+  @apply relative flex h-11 items-center min-[360px]:h-14 rounded-sm text-sm font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 sm:h-16;
 }
 
 .link[aria-current="page"] {

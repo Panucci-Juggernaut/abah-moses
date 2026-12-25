@@ -1,0 +1,62 @@
+@reference "../../../app/globals.css";
+
+.logo {
+  @apply relative rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50;
+}
+
+/* Keeps the tap area at 44px when the mark is smaller. */
+.logo::before {
+  @apply absolute -inset-1;
+  content: "";
+}
+
+.mark {
+  @apply size-9 sm:size-11;
+}
+
+.track,
+.arc {
+  @apply stroke-primary;
+  stroke-width: 3;
+}
+
+.track {
+  @apply opacity-25;
+}
+
+/* 72% of the ring, starting at 12 o'clock. Completes on hover or focus. */
+.arc {
+  @apply origin-center -rotate-90;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 28;
+}
+
+.logo:hover .arc,
+.logo:focus-visible .arc {
+  stroke-dashoffset: 0;
+}
+
+.letters {
+  @apply stroke-foreground;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.crossbar {
+  @apply stroke-primary;
+  stroke-width: 3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arc {
+    transition: stroke-dashoffset 400ms ease-out;
+    animation: draw 900ms ease-out backwards;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+}

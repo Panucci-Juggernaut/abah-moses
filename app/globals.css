@@ -127,6 +127,23 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Touch screens: comfortable tap targets, and 16px inputs so iOS doesn't zoom on focus. */
+@media (pointer: coarse) {
+  [data-slot="button"],
+  [data-slot="input"] {
+    min-height: 2.75rem;
+  }
+
+  [data-slot="toggle-group-item"] {
+    min-height: 2.5rem;
+  }
+
+  [data-slot="input"],
+  [data-slot="textarea"] {
+    font-size: 1rem;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

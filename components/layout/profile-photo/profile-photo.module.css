@@ -1,7 +1,7 @@
 @reference "../../../app/globals.css";
 
 .frame {
-  @apply relative ml-4 aspect-4/5 w-56 shrink-0 -rotate-4 overflow-hidden rounded-xl bg-muted ring-1 ring-foreground/15 lg:mr-10 lg:ml-0 lg:w-80 xl:mr-16;
+  @apply relative ml-4 aspect-4/5 w-56 shrink-0 -rotate-4 overflow-hidden rounded-xl bg-muted ring-1 ring-foreground/15 md:mr-4 md:ml-0 lg:mr-10 lg:w-80 xl:mr-16;
 }
 
 .photo {

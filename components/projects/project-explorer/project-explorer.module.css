@@ -1,13 +1,13 @@
 @reference "../../../app/globals.css";
 
 .explorer {
-  @apply grid gap-10 lg:grid-cols-[22rem_1fr] lg:gap-16;
+  @apply isolate grid gap-10 md:grid-cols-[16rem_1fr] lg:grid-cols-[22rem_1fr] lg:gap-16;
 }
 
 /* Chart */
 
 .chart {
-  @apply self-start lg:sticky lg:top-24;
+  @apply self-start md:sticky md:top-24;
 }
 
 .chartTitle {
@@ -57,16 +57,21 @@
 
 /* Projects */
 
+.list {
+  @apply border-b;
+}
+
 .item {
   @apply border-t motion-safe:transition-opacity motion-safe:duration-300;
 }
 
-.item:last-child {
-  @apply border-b;
-}
-
 .item[data-dimmed="true"]:not(:hover, :focus-within) {
   @apply opacity-35;
+}
+
+/* On phones the list sits below the chart, so show only the matches. */
+.item[data-dimmed="true"] {
+  @apply max-md:hidden;
 }
 
 .link {

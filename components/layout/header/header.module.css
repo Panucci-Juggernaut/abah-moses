@@ -4,15 +4,15 @@
   @apply sticky top-0 z-10 border-b border-border bg-background/80 backdrop-blur;
 }
 
-/* Phones: brand and theme toggle, then links on a second row. Wider: a single row. */
+/* One row; only screens under 360px move the links to a second row. */
 .inner {
-  @apply mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 px-6 sm:h-16 sm:flex-nowrap;
+  @apply mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 px-6 min-[360px]:h-14 min-[360px]:flex-nowrap sm:h-16 sm:gap-x-8;
 }
 
 .brand {
-  @apply mr-auto flex h-14 items-center font-bold capitalize tracking-tight;
+  @apply mr-auto flex h-14 items-center;
 }
 
 .links {
-  @apply order-last w-full sm:order-none sm:w-auto;
+  @apply order-last w-full min-[360px]:order-none min-[360px]:w-auto;
 }
