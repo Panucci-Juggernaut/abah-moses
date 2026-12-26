@@ -1,11 +1,19 @@
 @reference "../../../app/globals.css";
 
 .nav {
-  @apply flex gap-4 sm:gap-8;
+  @apply flex gap-8;
+}
+
+.nav[data-orientation="vertical"] {
+  @apply flex-col gap-0;
 }
 
 .link {
-  @apply relative flex h-11 items-center min-[360px]:h-14 rounded-sm text-sm font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 sm:h-16;
+  @apply relative flex h-16 items-center rounded-sm text-sm font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50;
+}
+
+.nav[data-orientation="vertical"] .link {
+  @apply h-12 shrink-0 px-4 text-base focus-visible:ring-inset;
 }
 
 .link[aria-current="page"] {
@@ -16,6 +24,11 @@
 .link::after {
   @apply absolute inset-x-0 -bottom-px h-1 origin-left scale-x-0 bg-primary opacity-40 motion-safe:transition-transform motion-safe:duration-200;
   content: "";
+}
+
+/* Stacked links carry the bar on their left edge instead. */
+.nav[data-orientation="vertical"] .link::after {
+  @apply inset-y-0 right-auto left-0 h-auto w-1;
 }
 
 .link:hover::after {

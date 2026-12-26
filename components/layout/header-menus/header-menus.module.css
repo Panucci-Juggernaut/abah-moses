@@ -1,0 +1,35 @@
+@reference "../../../app/globals.css";
+
+/* Pulled right so the dots icon, not its tap area, lines up with the page edge. */
+.menus {
+  @apply -mr-3 flex items-center;
+}
+
+.trigger {
+  @apply size-11;
+}
+
+.trigger svg {
+  @apply size-5;
+}
+
+.sheet {
+  @apply motion-reduce:transition-none;
+}
+
+.sheet [data-slot="sheet-close"] {
+  @apply top-1.5 right-1.5 size-11;
+}
+
+/* Scrolls on short screens, so every link stays reachable. */
+.links {
+  @apply min-h-0 flex-1 overflow-y-auto pb-4;
+}
+
+.panel {
+  @apply w-auto motion-reduce:animate-none;
+}
+
+.panel [data-slot="toggle-group-item"] {
+  @apply size-11;
+}

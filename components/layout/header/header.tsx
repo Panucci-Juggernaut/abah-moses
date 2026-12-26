@@ -1,3 +1,4 @@
+import HeaderMenus from "@/components/layout/header-menus";
 import Logo from "@/components/layout/logo";
 import NavLinks from "@/components/layout/nav-links";
 import ThemeToggle from "@/components/layout/theme-toggle";
@@ -10,10 +11,13 @@ export default function Header() {
         <div className={styles.brand}>
           <Logo />
         </div>
-        <div className={styles.links}>
+        <div className={styles.wide}>
           <NavLinks />
+          <ThemeToggle />
         </div>
-        <ThemeToggle />
+        <div className={styles.compact}>
+          <HeaderMenus />
+        </div>
       </div>
     </header>
   );
