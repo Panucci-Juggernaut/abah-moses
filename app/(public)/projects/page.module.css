@@ -8,26 +8,6 @@
   @apply -ml-3;
 }
 
-.header {
-  @apply mt-8 mb-12;
-}
-
-.eyebrow {
-  @apply text-sm font-semibold uppercase tracking-widest text-primary;
-}
-
 .title {
-  @apply mt-2 text-4xl font-bold tracking-tight md:text-5xl;
-}
-
-.intro {
-  @apply mt-4 max-w-2xl text-lg text-muted-foreground;
-}
-
-.grid {
-  @apply grid gap-6 sm:grid-cols-2;
-}
-
-.more {
-  @apply mt-12 flex justify-center;
+  @apply mt-8 text-4xl font-bold tracking-tight md:text-5xl;
 }

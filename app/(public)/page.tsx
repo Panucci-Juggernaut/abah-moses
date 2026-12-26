@@ -7,7 +7,7 @@ import Footer from "@/components/layout/footer";
 import ProfilePhoto from "@/components/layout/profile-photo";
 import ProjectExplorer from "@/components/projects/project-explorer";
 import { GITHUB_URL, LINKEDIN_URL, PROFILE_PHOTO } from "@/lib/constants";
-import { projects } from "@/lib/constants/projects";
+import { featuredProjects } from "@/lib/constants/projects";
 import styles from "./page.module.css";
 
 // Content sourced from https://github.com/Argent14 (profile README and repositories).
@@ -73,7 +73,7 @@ export default function Home() {
 
       <section id="work" className={styles.section}>
         <h2 className={styles.sectionTitle}>Case studies</h2>
-        <ProjectExplorer projects={projects} />
+        <ProjectExplorer projects={featuredProjects} />
         <Button
           variant="outline"
           className={styles.projectsLink}
