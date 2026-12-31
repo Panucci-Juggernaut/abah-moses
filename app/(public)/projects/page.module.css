@@ -1,13 +1,1 @@
 @reference "../../globals.css";
-
-.page {
-  @apply mx-auto max-w-6xl px-6 py-12 md:py-16;
-}
-
-.back {
-  @apply -ml-3;
-}
-
-.title {
-  @apply mt-8 text-4xl font-bold tracking-tight md:text-5xl;
-}
