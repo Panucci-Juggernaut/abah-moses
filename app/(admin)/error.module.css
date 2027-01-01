@@ -1,0 +1,5 @@
+@reference "../globals.css";
+
+.error {
+  @apply flex flex-col items-start gap-4;
+}

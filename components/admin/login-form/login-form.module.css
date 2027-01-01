@@ -1,0 +1,17 @@
+@reference "../../../app/globals.css";
+
+.card {
+  @apply w-full max-w-sm;
+}
+
+.title {
+  @apply text-2xl font-bold tracking-tight;
+}
+
+.input {
+  @apply h-11 text-base;
+}
+
+.submit {
+  @apply h-11 text-base;
+}

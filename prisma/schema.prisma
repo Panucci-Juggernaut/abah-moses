@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Has one value on purpose: together with the unique `slot` below, it means
+/// the database can never hold a second owner.
+enum OwnerSlot {
+  OWNER
+}
+
+/// The single account that can sign in.
+model Owner {
+  id             String    @id @default(cuid())
+  slot           OwnerSlot @unique @default(OWNER)
+  /// Trimmed and lowercase.
+  email          String    @unique
+  name           String?
+  passwordHash   String
+  /// Increased on every password reset, which ends all existing sessions.
+  sessionVersion Int       @default(1)
+  createdAt      DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime  @updatedAt @db.Timestamptz(3)
+}
+
+/// Recent sign-in attempts, used only for rate limiting.
+model LoginAttempt {
+  id          String   @id @default(cuid())
+  /// Keyed hash of the client address. The raw address is never stored.
+  addressHash String
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([addressHash, createdAt])
+}

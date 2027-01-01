@@ -1,0 +1,9 @@
+@reference "../../globals.css";
+
+.title {
+  @apply text-3xl font-bold tracking-tight;
+}
+
+.note {
+  @apply mt-3 break-words text-muted-foreground;
+}

@@ -1,0 +1,5 @@
+@reference "../../globals.css";
+
+.page {
+  @apply grid min-h-svh place-items-center px-6 py-10;
+}

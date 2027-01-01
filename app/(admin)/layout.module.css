@@ -1,0 +1,17 @@
+@reference "../globals.css";
+
+.header {
+  @apply border-b border-border;
+}
+
+.inner {
+  @apply mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-6 sm:h-16;
+}
+
+.controls {
+  @apply flex items-center gap-3;
+}
+
+.main {
+  @apply mx-auto max-w-6xl px-6 py-10;
+}
